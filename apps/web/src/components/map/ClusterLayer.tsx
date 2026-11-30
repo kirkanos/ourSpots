@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
-import 'leaflet.markercluster';
+import { MarkerClusterGroup } from 'leaflet.markercluster';
 import { useMap } from 'react-leaflet';
 import type { SpotDto } from '@ourspots/shared';
 import { spotIcon } from './markerIcons';
@@ -21,7 +21,7 @@ export function ClusterLayer({ spots, onSelect }: Props): null {
   onSelectRef.current = onSelect;
 
   useEffect(() => {
-    const group = L.markerClusterGroup({
+    const group = new MarkerClusterGroup({
       showCoverageOnHover: false,
       maxClusterRadius: 50,
       spiderfyOnMaxZoom: true,
@@ -36,9 +36,12 @@ export function ClusterLayer({ spots, onSelect }: Props): null {
       group.addLayer(marker);
     }
 
-    map.addLayer(group);
+    // @types/leaflet kennt noch die Generics von Leaflet 1.x, leaflet.markercluster@2
+    // die von 2.x; strukturell ist die Gruppe aber ein ganz normaler Layer.
+    const layer = group as unknown as L.Layer;
+    map.addLayer(layer);
     return () => {
-      map.removeLayer(group);
+      map.removeLayer(layer);
     };
   }, [map, spots]);
 
