@@ -616,10 +616,10 @@ export function RoutePlanner({ tripId, canEdit }: Props) {
         {route && (
           <div className="stack">
             <div className="row">
-              <span className="badge badge--accent">{formatKm(route.totalDistanceM)}</span>
-              <span className="badge badge--accent">{formatDuration(route.totalDurationS)}</span>
+              <span className="badge badge--accent num">{formatKm(route.totalDistanceM)}</span>
+              <span className="badge badge--accent num">{formatDuration(route.totalDurationS)}</span>
               {route.totalAscentM > 0 && (
-                <span className="badge" title="Summierter Anstieg und Abstieg der Strecke">
+                <span className="badge num" title="Summierter Anstieg und Abstieg der Strecke">
                   ↑ {Math.round(route.totalAscentM).toLocaleString('de-DE')} m ·
                   ↓ {Math.round(route.totalDescentM).toLocaleString('de-DE')} m
                 </span>

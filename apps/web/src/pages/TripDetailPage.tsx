@@ -71,10 +71,10 @@ export function TripDetailPage() {
         <div>
           <h1 style={{ marginBottom: '0.25rem' }}>{trip.data.title}</h1>
           <div className="row small muted">
-            <span className={`badge${trip.data.status === 'active' ? ' badge--accent' : ''}`}>
+            <span className={`badge${trip.data.status === 'active' ? ' badge--warm' : ''}`}>
               {TRIP_STATUS_LABELS[trip.data.status]}
             </span>
-            <span>{formatDateRange(trip.data.startDate, trip.data.endDate)}</span>
+            <span className="num">{formatDateRange(trip.data.startDate, trip.data.endDate)}</span>
             {trip.data.myRole !== 'owner' && <span className="badge">geteilt mit dir</span>}
           </div>
         </div>

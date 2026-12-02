@@ -105,12 +105,12 @@ export function TripsPage() {
         {trips.data?.map((trip) => (
           <Link key={trip.id} to={`/reisen/${trip.id}`} className="card card--link stack">
             <div className="row row--between">
-              <strong>{trip.title}</strong>
-              <span className={`badge${trip.status === 'active' ? ' badge--accent' : ''}`}>
+              <strong className="card-title">{trip.title}</strong>
+              <span className={`badge${trip.status === 'active' ? ' badge--warm' : ''}`}>
                 {TRIP_STATUS_LABELS[trip.status]}
               </span>
             </div>
-            <div className="small muted">{formatDateRange(trip.startDate, trip.endDate)}</div>
+            <div className="small muted num">{formatDateRange(trip.startDate, trip.endDate)}</div>
             <div className="row small muted">
               <span className="badge">
                 {trip.spotCount} {trip.spotCount === 1 ? 'Stellplatz' : 'Stellplätze'}

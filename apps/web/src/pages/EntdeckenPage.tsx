@@ -63,10 +63,10 @@ export function EntdeckenPage() {
             <h2>{trip.title}</h2>
             <div className="row">
               {(trip.startDate || trip.endDate) && (
-                <span className="badge">{formatDateRange(trip.startDate, trip.endDate)}</span>
+                <span className="badge num">{formatDateRange(trip.startDate, trip.endDate)}</span>
               )}
               {trip.distanceM !== null && (
-                <span className="badge badge--accent">{formatKm(trip.distanceM)}</span>
+                <span className="badge badge--accent num">{formatKm(trip.distanceM)}</span>
               )}
               {trip.spotCount > 0 && (
                 <span className="badge">{trip.spotCount} Stellplätze</span>

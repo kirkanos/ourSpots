@@ -139,7 +139,7 @@ export function CapturePage() {
           <>
             <div className="row row--between">
               <div>
-                <strong>{formatCoords(gps.lat, gps.lon)}</strong>
+                <strong className="num">{formatCoords(gps.lat, gps.lon)}</strong>
                 <div className="small muted">Genauigkeit ca. {Math.round(gps.accuracy)} m</div>
               </div>
               <button type="button" className="btn btn--ghost btn--small" onClick={locate}>

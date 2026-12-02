@@ -138,7 +138,7 @@ export function MapPage() {
           </button>
         )}
 
-        <button type="button" className="btn map-fab" onClick={() => navigate('/erfassen')}>
+        <button type="button" className="btn btn--warm map-fab" onClick={() => navigate('/erfassen')}>
           <IconPlus />
           Hier bin ich
         </button>

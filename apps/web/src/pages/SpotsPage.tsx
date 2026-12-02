@@ -232,7 +232,7 @@ export function SpotsPage() {
                   )}
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div className="row row--between">
-                      <strong className="truncate">{spot.name}</strong>
+                      <strong className="card-title truncate">{spot.name}</strong>
                       <StarRating value={spot.rating} />
                     </div>
                     <div className="small muted truncate">
@@ -240,9 +240,9 @@ export function SpotsPage() {
                       {spot.address ? ` · ${spot.address}` : ''}
                     </div>
                     <div className="row small muted" style={{ marginTop: '0.25rem' }}>
-                      <span>{formatDate(spot.visitedAt)}</span>
+                      <span className="num">{formatDate(spot.visitedAt)}</span>
                       {spot.pricePerNight != null && (
-                        <span className="badge">{formatMoney(spot.pricePerNight, spot.currency)}</span>
+                        <span className="badge num">{formatMoney(spot.pricePerNight, spot.currency)}</span>
                       )}
                       {spot.amenities.slice(0, 2).map((amenity) => (
                         <span className="badge" key={amenity}>

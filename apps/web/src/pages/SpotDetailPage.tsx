@@ -66,11 +66,11 @@ export function SpotDetailPage() {
       <div className="card stack">
         <dl className="grid grid--2" style={{ margin: 0 }}>
           <Fact label="Übernachtet am" value={formatDate(data.visitedAt)} />
-          <Fact label="Nächte" value={data.nights != null ? String(data.nights) : '–'} />
-          <Fact label="Preis pro Nacht" value={formatMoney(data.pricePerNight, data.currency)} />
+          <Fact label="Nächte" value={data.nights != null ? String(data.nights) : '–'} mono />
+          <Fact label="Preis pro Nacht" value={formatMoney(data.pricePerNight, data.currency)} mono />
           <Fact label="Reise" value={trip ? trip.title : 'Keiner Reise zugeordnet'} />
           <Fact label="Adresse" value={data.address ?? '–'} />
-          <Fact label="Koordinaten" value={formatCoords(data.lat, data.lon)} />
+          <Fact label="Koordinaten" value={formatCoords(data.lat, data.lon)} mono />
         </dl>
 
         <div className="row">
@@ -122,11 +122,13 @@ export function SpotDetailPage() {
   );
 }
 
-function Fact({ label, value }: { label: string; value: string }) {
+function Fact({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
   return (
     <div>
       <dt className="small muted">{label}</dt>
-      <dd style={{ margin: 0 }}>{value}</dd>
+      <dd className={mono ? 'num' : undefined} style={{ margin: 0 }}>
+        {value}
+      </dd>
     </div>
   );
 }
