@@ -8,7 +8,8 @@ build/
 deploy.tgz
 *.log
 .DS_Store
-data/
+/data/
+apps/api/data/
 apps/web/dev-dist/
 apps/api/prisma/*.db
 # Wird von "prisma generate" erzeugt, bei jedem Build neu.
