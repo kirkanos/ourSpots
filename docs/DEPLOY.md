@@ -145,6 +145,47 @@ das Image dann nicht.
 
 Die Datenbank-Migrationen laufen automatisch beim Start des API-Containers.
 
+## Android-App
+
+Die native App (`apps/android/`) hat eine eigene Pipeline,
+`.woodpecker/android.yml`, die nur anspringt, wenn sich dort etwas ändert
+(oder in der Pipeline-Datei selbst). Umgekehrt lässt `pipeline.yaml` einen
+Push aus, der ausschließlich `apps/android/` betrifft – die beiden Teile
+rollen unabhängig voneinander aus.
+
+| Ereignis | Was passiert |
+|---|---|
+| Push auf irgendeinen Branch, PR | Unit-Tests, Lint, Debug-Build |
+| Push auf `main` | zusätzlich: signierter Release-Build |
+| Push auf `main` | zusätzlich: APK nach `/services/$SERVICE/download/` hochgeladen |
+
+Veröffentlicht wird unter `https://spots.kirkanos.net/download/ourspots.apk`,
+verlinkt im Kopfbereich der Weboberfläche. Eine `ourspots.json` daneben trägt
+`versionCode`, `versionName` und den `sha256` der APK – für die Download-Seite
+und einen späteren In-App-Update-Check.
+
+Der Release-Schlüssel liegt sops-verschlüsselt in `apps/android/signing/` –
+für denselben age-Empfänger wie `.env.enc`, die CI entschlüsselt ihn mit
+demselben Secret `sops_age_key`. Es werden keine zusätzlichen Secrets
+gebraucht.
+
+- `signing/release.jks.enc` – der Keystore (PKCS12, Alias `ourspots`)
+- `signing/signing.env.enc` – `OURSPOTS_KEYSTORE_PASSWORD`, `OURSPOTS_KEY_ALIAS`, `OURSPOTS_KEY_PASSWORD`
+
+Gradle signiert Release-Builds nur, wenn `OURSPOTS_KEYSTORE` auf den
+entschlüsselten Keystore zeigt; lokal gebaut bleiben sie unsigniert.
+`versionCode` ist in der CI die Pipeline-Nummer, damit jede neue APK sich über
+die vorherige installieren lässt.
+
+**Den Schlüssel nicht verlieren:** Android nimmt ein Update nur mit derselben
+Signatur an – geht er verloren, lässt sich die bestehende Installation nicht
+mehr aktualisieren, nur noch neu daneben installieren. Eine Kopie gehört in
+den Passwortmanager:
+
+```bash
+sops --decrypt --input-type binary --output-type binary apps/android/signing/release.jks.enc
+```
+
 ## 5. Zustand prüfen
 
 ```bash

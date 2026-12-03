@@ -11,6 +11,12 @@ clone:
 when:
   - event: push
     branch: main
+    # Die Android-App hat ihre eigene Pipeline (.woodpecker/android.yml) mit
+    # eigenem Deploy-Ziel (/download/ auf demselben Server). Ein Push, der nur
+    # dort etwas aendert, soll nicht zusaetzlich API, Web und Video neu
+    # ausrollen.
+    path:
+      exclude: ["apps/android/**", ".woodpecker/android.yml"]
 
 # Die Schritte laufen als Graph, nicht als Liste: Sobald irgendein Schritt ein
 # depends_on traegt, wertet Woodpecker die Abhaengigkeiten aus und startet

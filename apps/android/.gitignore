@@ -1,0 +1,15 @@
+*.iml
+.gradle/
+/local.properties
+.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+app/build/
+
+# Entschlüsselter Release-Schlüssel (nur in der CI); die verschlüsselten
+# Kopien sind *.enc und gehören ins Repository.
+signing/release.jks
+signing/signing.env

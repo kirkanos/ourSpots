@@ -1,7 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { api } from '../api/client';
 import { useMe } from '../api/hooks';
-import { IconList, IconLogo, IconMap, IconPlus, IconRoute } from './Icons';
+import { IconList, IconLogo, IconMap, IconPlus, IconRoute, IconSmartphone } from './Icons';
 import { flushOutbox } from '../offline/outbox';
 import { useOnline, useOutbox } from '../offline/useOutbox';
 
@@ -25,6 +25,10 @@ export function Layout() {
           OurSpots
         </NavLink>
         <div className="app__spacer" />
+        <a href="/download/ourspots.apk" download className="btn btn--ghost btn--small">
+          <IconSmartphone />
+          Android-App
+        </a>
         <Link to="/einstellungen" className="btn btn--ghost btn--small">
           Einstellungen
         </Link>

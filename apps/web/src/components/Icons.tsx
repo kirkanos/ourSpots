@@ -91,6 +91,13 @@ export const IconTrash = ({ className }: IconProps) => (
   </svg>
 );
 
+export const IconSmartphone = ({ className }: IconProps) => (
+  <svg {...base} className={className}>
+    <rect x="7" y="2.5" width="10" height="19" rx="2" />
+    <path d="M11 18h2" />
+  </svg>
+);
+
 export const IconLogo = ({ className }: IconProps) => (
   // Gleiche Form wie public/favicon.svg – Aenderungen gehoeren in beide.
   <svg viewBox="0 0 64 64" className={className} aria-hidden>
