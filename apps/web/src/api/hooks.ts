@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
 import type {
+  ApiTokenCreatedDto,
+  ApiTokenDto,
   DiaryEntryDto,
   DiaryEntryInput,
   ExpenseDto,
@@ -672,6 +674,29 @@ export function useSetzeRolle() {
     mutationFn: (input: AdminRolleInput) =>
       api<AdminUserDto[]>('/admin/users', { method: 'POST', body: input }),
     onSuccess: (users) => qc.setQueryData(['admin-users'], users),
+  });
+}
+
+// --- API-Zugriff (persoenliche Tokens, z. B. fuer den MCP-Server) ----------
+
+export function useApiTokens(): UseQueryResult<ApiTokenDto[]> {
+  return useQuery({ queryKey: ['api-tokens'], queryFn: () => api<ApiTokenDto[]>('/auth/tokens') });
+}
+
+export function useCreateApiToken() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (name: string) =>
+      api<ApiTokenCreatedDto>('/auth/tokens', { method: 'POST', body: { name } }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['api-tokens'] }),
+  });
+}
+
+export function useRevokeApiToken() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api<void>(`/auth/tokens/${id}`, { method: 'DELETE' }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['api-tokens'] }),
   });
 }
 

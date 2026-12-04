@@ -48,6 +48,7 @@ model User {
   homeAddress String?   @db.VarChar(500)
 
   sessions     Session[]
+  apiTokens    ApiToken[]
   vehicles     Vehicle[]
   ownedTrips   Trip[]        @relation("TripOwner")
   memberships  TripMember[]
@@ -57,6 +58,21 @@ model User {
   videoJobs    VideoJob[]
 
   @@index([email])
+}
+
+/// Persoenlicher Zugriffstoken fuer Nicht-Browser-Clients (z. B. den
+/// MCP-Server). Der Klartext existiert nur einmalig bei der Erzeugung; hier
+/// steht wie bei einem Passwort nur der Hash.
+model ApiToken {
+  id         String    @id @db.Char(36)
+  userId     String    @db.Char(36)
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String    @db.VarChar(100)
+  tokenHash  String    @unique @db.Char(64)
+  createdAt  DateTime  @default(now())
+  lastUsedAt DateTime?
+
+  @@index([userId])
 }
 
 /// Server-seitige Session des BFF-Flows. Im Browser liegt nur die signierte

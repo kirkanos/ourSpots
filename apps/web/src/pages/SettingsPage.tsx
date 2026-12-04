@@ -18,6 +18,7 @@ import {
   useVehicles,
 } from '../api/hooks';
 import { ErrorState, Loading } from '../components/States';
+import { ApiTokens } from '../components/ApiTokens';
 import { Benutzerverwaltung } from '../components/Benutzerverwaltung';
 import { IconPlus, IconTrash } from '../components/Icons';
 import { LocationField } from '../components/LocationField';
@@ -32,6 +33,7 @@ export function SettingsPage() {
       <HomeSection />
       <VehicleSection />
       <ImportSection />
+      <ApiTokens />
       <OfflineSettings />
     </div>
   );

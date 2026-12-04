@@ -435,3 +435,12 @@ export const adminRolleInputSchema = z.object({
   canRenderVideo: z.boolean().default(false),
 });
 export type AdminRolleInput = z.infer<typeof adminRolleInputSchema>;
+
+// ---------------------------------------------------------------------------
+// Persoenliche API-Tokens (fuer Nicht-Browser-Clients, z. B. den MCP-Server)
+// ---------------------------------------------------------------------------
+
+export const apiTokenInputSchema = z.object({
+  name: trimmed(100).min(1, 'Name darf nicht leer sein'),
+});
+export type ApiTokenInput = z.infer<typeof apiTokenInputSchema>;

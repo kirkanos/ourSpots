@@ -1,13 +1,15 @@
 import { Logger, Module, OnApplicationBootstrap } from '@nestjs/common';
+import { ApiTokenController } from './api-token.controller';
+import { ApiTokenService } from './api-token.service';
 import { AuthController } from './auth.controller';
 import { DevLoginController } from './dev-login.controller';
 import { OidcService } from './oidc.service';
 import { SessionService } from './session.service';
 
 @Module({
-  controllers: [AuthController, DevLoginController],
-  providers: [OidcService, SessionService],
-  exports: [SessionService],
+  controllers: [AuthController, DevLoginController, ApiTokenController],
+  providers: [OidcService, SessionService, ApiTokenService],
+  exports: [SessionService, ApiTokenService],
 })
 export class AuthModule implements OnApplicationBootstrap {
   private readonly logger = new Logger(AuthModule.name);

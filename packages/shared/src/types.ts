@@ -439,6 +439,19 @@ export interface VideoBilanz {
   tage: number | null;
 }
 
+/** Ein persönlicher API-Token in der Übersicht – ohne den Tokenwert selbst. */
+export interface ApiTokenDto {
+  id: string;
+  name: string;
+  createdAt: string;
+  lastUsedAt: string | null;
+}
+
+/** Antwort beim Erzeugen – der Klartext erscheint nur dieses eine Mal. */
+export interface ApiTokenCreatedDto extends ApiTokenDto {
+  token: string;
+}
+
 /** Eine öffentliche Reise in der Übersicht für nicht angemeldete Besucher. */
 export interface PublicTripListeDto {
   id: string;
