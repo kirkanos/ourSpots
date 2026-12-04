@@ -53,6 +53,7 @@ import com.kirkanos.ourspots.util.Formatters
 fun SpotsListScreen(
     viewModel: SpotsListViewModel,
     onOpenSpot: (String) -> Unit,
+    onCreateNew: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -66,7 +67,7 @@ fun SpotsListScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text("Stellplätze", style = MaterialTheme.typography.headlineSmall)
-            Button(onClick = { /* Anlegen folgt in einem spaeteren Prototyp. */ }, enabled = false) {
+            Button(onClick = onCreateNew) {
                 Icon(OurSpotsIcons.Plus, contentDescription = null)
                 Spacer(Modifier.size(4.dp))
                 Text("Neu")

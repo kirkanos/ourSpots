@@ -12,6 +12,7 @@ data class LoginUiState(
     val checkingDevLogin: Boolean = true,
     val devLoginAvailable: Boolean = false,
     val loggingIn: Boolean = false,
+    val showWebView: Boolean = false,
     val error: String? = null,
 )
 
@@ -23,6 +24,23 @@ class LoginViewModel(private val authRepository: AuthRepository) : ViewModel() {
         viewModelScope.launch {
             val available = authRepository.devLoginAvailable()
             _uiState.value = _uiState.value.copy(checkingDevLogin = false, devLoginAvailable = available)
+        }
+    }
+
+    fun startAutheliaLogin() {
+        _uiState.value = _uiState.value.copy(showWebView = true, error = null)
+    }
+
+    fun cancelAutheliaLogin() {
+        _uiState.value = _uiState.value.copy(showWebView = false)
+    }
+
+    fun onAutheliaLoginFinished(success: Boolean, message: String?) {
+        _uiState.value = _uiState.value.copy(showWebView = false)
+        if (success) {
+            viewModelScope.launch { authRepository.restoreSession() }
+        } else {
+            _uiState.value = _uiState.value.copy(error = message)
         }
     }
 

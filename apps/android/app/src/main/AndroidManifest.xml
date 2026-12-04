@@ -11,9 +11,10 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <!-- Ab API 37 noetig, weil die API in diesem Prototyp auf 10.0.2.2 (lokaler
+    <!-- Nur fuer Debug-Builds relevant, deren API auf 10.0.2.2/localhost (lokaler
          Entwicklungsrechner) liegt – ein echtes lokales Netz im Sinn dieser
-         Berechtigung. Gegen eine echte HTTPS-Domain braeuchte es sie nicht. -->
+         Berechtigung. Gegen die echte HTTPS-Domain im Release-Build greift das
+         Gate in OurSpotsApp.kt gar nicht erst danach (siehe apiTargetsLocalNetwork). -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 
     <application

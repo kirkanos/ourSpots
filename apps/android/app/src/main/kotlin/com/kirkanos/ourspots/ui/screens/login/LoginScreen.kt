@@ -22,11 +22,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.kirkanos.ourspots.network.PersistentCookieJar
 import com.kirkanos.ourspots.ui.icons.OurSpotsLogo
 
 @Composable
-fun LoginScreen(viewModel: LoginViewModel, modifier: Modifier = Modifier) {
+fun LoginScreen(viewModel: LoginViewModel, cookieJar: PersistentCookieJar, modifier: Modifier = Modifier) {
     val uiState by viewModel.uiState.collectAsState()
+
+    if (uiState.showWebView) {
+        AuthWebViewScreen(
+            cookieJar = cookieJar,
+            onFinished = viewModel::onAutheliaLoginFinished,
+            onCancel = viewModel::cancelAutheliaLogin,
+            modifier = modifier,
+        )
+        return
+    }
 
     Column(
         modifier = modifier
@@ -46,15 +57,9 @@ fun LoginScreen(viewModel: LoginViewModel, modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(24.dp))
 
-        Button(onClick = { }, enabled = false, modifier = Modifier.fillMaxWidth()) {
+        Button(onClick = viewModel::startAutheliaLogin, modifier = Modifier.fillMaxWidth()) {
             Text("Mit Authelia anmelden")
         }
-        Text(
-            "In diesem Prototyp noch nicht angebunden.",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 4.dp),
-        )
 
         when {
             uiState.checkingDevLogin -> {

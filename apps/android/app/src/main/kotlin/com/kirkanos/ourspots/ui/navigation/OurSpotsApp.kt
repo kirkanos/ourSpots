@@ -2,6 +2,7 @@ package com.kirkanos.ourspots.ui.navigation
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -37,6 +39,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.kirkanos.ourspots.BuildConfig
 import com.kirkanos.ourspots.OurSpotsApplication
 import com.kirkanos.ourspots.data.AuthRepository
 import com.kirkanos.ourspots.data.SessionState
@@ -75,16 +78,20 @@ private const val SPOT_DETAIL_ROUTE = "stellplatz/{spotId}"
 private const val TRIP_DETAIL_ROUTE = "reise/{tripId}"
 private const val ENTDECKEN_DETAIL_ROUTE = "entdecken/{tripId}"
 
-/** Ab API 37 verlangt Android eine eigene Laufzeit-Berechtigung fuers lokale
- *  Netz (android.permission.ACCESS_LOCAL_NETWORK) – ohne sie bleibt jeder
- *  Request an 10.0.2.2 (die Dev-API) haengen, bis er nach 10s in einen
- *  Timeout laeuft. Auf aelteren Geraeten gibt es die Berechtigung nicht und
- *  dieses Gate tut nichts. */
+/** Zeigt an, ob die konfigurierte API ueberhaupt im lokalen Netz liegt (Debug-Build
+ *  gegen 10.0.2.2/localhost) – nur dann verlangt Android ab API 37 die eigene
+ *  Laufzeit-Berechtigung android.permission.ACCESS_LOCAL_NETWORK. Gegen die echte
+ *  HTTPS-Domain im Release-Build ist das kein lokales Netz und die Abfrage entfaellt. */
+private val apiTargetsLocalNetwork: Boolean by lazy {
+    val host = Uri.parse(BuildConfig.API_BASE_URL).host
+    host == "10.0.2.2" || host == "localhost" || host == "127.0.0.1"
+}
+
 @Composable
 private fun LocalNetworkPermissionGate(content: @Composable () -> Unit) {
     val context = LocalContext.current
     val permissionName = "android.permission.ACCESS_LOCAL_NETWORK"
-    val needsPermission = Build.VERSION.SDK_INT >= 37
+    val needsPermission = Build.VERSION.SDK_INT >= 37 && apiTargetsLocalNetwork
 
     var granted by remember {
         mutableStateOf(
@@ -111,7 +118,7 @@ private fun LocalNetworkPermissionGate(content: @Composable () -> Unit) {
         Text("Zugriff aufs lokale Netz", style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Dieser Prototyp spricht mit der Entwicklungs-API auf deinem Rechner " +
+            "Dieser Debug-Build spricht mit der Entwicklungs-API auf deinem Rechner " +
                 "im selben WLAN – Android verlangt dafür seit Kurzem eine eigene Erlaubnis.",
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -144,18 +151,38 @@ private fun OurSpotsAppContent() {
         is SessionState.LoggedOut -> {
             val viewModelFactory = ourSpotsViewModelFactory(container)
             val loginViewModel: LoginViewModel = viewModel(factory = viewModelFactory)
-            LoginScreen(viewModel = loginViewModel, modifier = Modifier.fillMaxSize())
+            LoginScreen(
+                viewModel = loginViewModel,
+                cookieJar = container.apiClient.cookieJar,
+                modifier = Modifier.fillMaxSize(),
+            )
         }
         is SessionState.LoggedIn -> MainScaffold(container = container, authRepository = authRepository)
     }
 }
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 private fun MainScaffold(container: com.kirkanos.ourspots.data.AppContainer, authRepository: AuthRepository) {
     val navController = rememberNavController()
     val viewModelFactory = ourSpotsViewModelFactory(container)
 
     Scaffold(
+        topBar = {
+            androidx.compose.material3.TopAppBar(
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OurSpotsLogo(modifier = Modifier.height(24.dp))
+                        Text("OurSpots")
+                    }
+                },
+                actions = {
+                    androidx.compose.material3.IconButton(onClick = { navController.navigate("einstellungen") }) {
+                        Icon(OurSpotsIcons.Settings, contentDescription = "Einstellungen")
+                    }
+                },
+            )
+        },
         bottomBar = {
             val backStackEntry by navController.currentBackStackEntryAsState()
             val currentDestination = backStackEntry?.destination
@@ -196,6 +223,12 @@ private fun MainScaffold(container: com.kirkanos.ourspots.data.AppContainer, aut
                 SpotsListScreen(
                     viewModel = viewModel,
                     onOpenSpot = { id -> navController.navigate("stellplatz/$id") },
+                    onCreateNew = {
+                        navController.navigate(Tab.Erfassen.route) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                        }
+                    },
                 )
             }
             composable(Tab.Reisen.route) {
@@ -245,6 +278,16 @@ private fun MainScaffold(container: com.kirkanos.ourspots.data.AppContainer, aut
                 EntdeckenTripScreen(
                     tripId = id,
                     viewModel = entdeckenTripViewModel,
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable("einstellungen") {
+                val settingsViewModel: com.kirkanos.ourspots.ui.screens.settings.SettingsViewModel =
+                    viewModel(factory = viewModelFactory)
+                com.kirkanos.ourspots.ui.screens.settings.SettingsScreen(
+                    viewModel = settingsViewModel,
+                    geocodeRepository = container.geocodeRepository,
+                    outboxRepository = container.outboxRepository,
                     onBack = { navController.popBackStack() },
                 )
             }

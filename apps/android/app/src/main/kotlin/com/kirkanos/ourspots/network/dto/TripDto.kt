@@ -71,6 +71,18 @@ data class VehicleDto(
     val consumptionL100km: Double? = null,
 )
 
+/** Deckungsgleich mit vehicleInputSchema in packages/shared/src/schemas.ts. */
+@Serializable
+data class VehicleInput(
+    val name: String,
+    val heightM: Double? = null,
+    val widthM: Double? = null,
+    val lengthM: Double? = null,
+    val weightT: Double? = null,
+    val axles: Int? = null,
+    val consumptionL100km: Double? = null,
+)
+
 /** Deckungsgleich mit StageDto in packages/shared/src/types.ts. */
 @Serializable
 data class StageDto(

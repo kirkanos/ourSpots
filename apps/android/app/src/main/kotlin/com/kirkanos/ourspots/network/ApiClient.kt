@@ -50,4 +50,6 @@ class ApiClient(context: Context) {
     val publicApi: PublicApi = retrofit.create(PublicApi::class.java)
     val videoApi: VideoApi = retrofit.create(VideoApi::class.java)
     val geocodeApi: GeocodeApi = retrofit.create(GeocodeApi::class.java)
+    val importApi: ImportApi = retrofit.create(ImportApi::class.java)
+    val adminApi: AdminApi = retrofit.create(AdminApi::class.java)
 }

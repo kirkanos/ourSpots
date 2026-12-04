@@ -220,6 +220,28 @@ object OurSpotsIcons {
         moveTo(14f, 11f); lineTo(14f, 17f)
     }
 
+    /** Schieberegler-Symbol fuer den Einstellungen-Einstieg im Kopfbereich. */
+    val Settings: ImageVector = Builder("Settings", 24.dp, 24.dp, 24f, 24f).apply {
+        path(
+            fill = null,
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 1.8f,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round,
+        ) {
+            moveTo(4f, 7f); lineTo(20f, 7f)
+            moveTo(4f, 12f); lineTo(20f, 12f)
+            moveTo(4f, 17f); lineTo(20f, 17f)
+        }
+        listOf(9f to 7f, 16f to 12f, 11f to 17f).forEach { (cx, cy) ->
+            path(fill = SolidColor(Color.Black)) {
+                moveTo(cx + 2f, cy)
+                arcToRelative(2f, 2f, 0f, isMoreThanHalf = true, isPositiveArc = true, dx1 = -4f, dy1 = 0f)
+                arcToRelative(2f, 2f, 0f, isMoreThanHalf = true, isPositiveArc = true, dx1 = 4f, dy1 = 0f)
+            }
+        }
+    }.build()
+
     /** Kartennadel, wie IconPin in Icons.tsx – fuer Wegpunkte in der Routenplanung. */
     val Pin: ImageVector = Builder("Pin", 24.dp, 24.dp, 24f, 24f).apply {
         path(

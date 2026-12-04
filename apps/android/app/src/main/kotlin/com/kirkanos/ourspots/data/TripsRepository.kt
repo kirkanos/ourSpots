@@ -8,6 +8,7 @@ import com.kirkanos.ourspots.network.dto.TripDto
 import com.kirkanos.ourspots.network.dto.TripInput
 import com.kirkanos.ourspots.network.dto.TripMemberInput
 import com.kirkanos.ourspots.network.dto.VehicleDto
+import com.kirkanos.ourspots.network.dto.VehicleInput
 import com.kirkanos.ourspots.network.dto.WaypointBulkInput
 import com.kirkanos.ourspots.network.dto.WaypointDto
 import com.kirkanos.ourspots.network.dto.WaypointInput
@@ -48,4 +49,13 @@ class TripsRepository(private val api: ApiClient) {
 
 class VehiclesRepository(private val api: ApiClient) {
     suspend fun list(): Result<List<VehicleDto>> = runCatching { api.vehiclesApi.list() }
+
+    /** Anlegen und Bearbeiten laufen beide ueber PUT mit vom Client erzeugter ID (wie bei Reisen). */
+    suspend fun create(input: VehicleInput): Result<VehicleDto> =
+        runCatching { api.vehiclesApi.upsert(UUID.randomUUID().toString(), input) }
+
+    suspend fun update(id: String, input: VehicleInput): Result<VehicleDto> =
+        runCatching { api.vehiclesApi.upsert(id, input) }
+
+    suspend fun remove(id: String): Result<Unit> = runCatching { api.vehiclesApi.remove(id) }
 }

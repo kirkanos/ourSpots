@@ -1,6 +1,8 @@
 package com.kirkanos.ourspots.network
 
 import com.kirkanos.ourspots.network.dto.AuthConfig
+import com.kirkanos.ourspots.network.dto.HomeInput
+import com.kirkanos.ourspots.network.dto.LogoutResultDto
 import com.kirkanos.ourspots.network.dto.PhotoDto
 import com.kirkanos.ourspots.network.dto.SpotDto
 import com.kirkanos.ourspots.network.dto.SpotInput
@@ -8,6 +10,7 @@ import com.kirkanos.ourspots.network.dto.SpotsPage
 import com.kirkanos.ourspots.network.dto.UserDto
 import okhttp3.MultipartBody
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Multipart
 import retrofit2.http.PUT
@@ -24,10 +27,16 @@ interface AuthApi {
     suspend fun devLogin()
 
     @POST("auth/logout")
-    suspend fun logout()
+    suspend fun logout(): LogoutResultDto
 
     @GET("auth/me")
     suspend fun me(): UserDto
+
+    @PUT("me/home")
+    suspend fun setHome(@Body input: HomeInput): UserDto
+
+    @DELETE("me/home")
+    suspend fun clearHome(): UserDto
 }
 
 /**

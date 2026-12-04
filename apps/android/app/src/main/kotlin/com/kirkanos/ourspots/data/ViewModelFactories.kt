@@ -12,6 +12,7 @@ import com.kirkanos.ourspots.ui.screens.journal.TripStatsViewModel
 import com.kirkanos.ourspots.ui.screens.entdecken.EntdeckenListViewModel
 import com.kirkanos.ourspots.ui.screens.entdecken.EntdeckenTripViewModel
 import com.kirkanos.ourspots.ui.screens.route.RoutePlannerViewModel
+import com.kirkanos.ourspots.ui.screens.settings.SettingsViewModel
 import com.kirkanos.ourspots.ui.screens.share.SharePanelViewModel
 import com.kirkanos.ourspots.ui.screens.spotform.SpotFormViewModel
 import com.kirkanos.ourspots.ui.screens.video.TripVideoViewModel
@@ -39,4 +40,13 @@ fun ourSpotsViewModelFactory(container: AppContainer): ViewModelProvider.Factory
     initializer { EntdeckenTripViewModel(container.publicRepository) }
     initializer { SpotFormViewModel(container.spotsRepository, container.tripsRepository, container.geocodeRepository) }
     initializer { TripVideoViewModel(container.tripsRepository, container.routingRepository, container.videoRepository) }
+    initializer {
+        SettingsViewModel(
+            container.authRepository,
+            container.vehiclesRepository,
+            container.tripsRepository,
+            container.importRepository,
+            container.adminRepository,
+        )
+    }
 }

@@ -77,14 +77,23 @@ data class HomeDto(
     val address: String? = null,
 )
 
-/** Deckungsgleich mit UserDto in packages/shared/src/types.ts (gekuerzt um Felder, die der Prototyp nicht braucht). */
+/** Deckungsgleich mit UserDto in packages/shared/src/types.ts. */
 @Serializable
 data class UserDto(
     val id: String,
     val email: String? = null,
     val displayName: String,
     val avatarUrl: String? = null,
+    val role: String = "user",
     val home: HomeDto? = null,
+)
+
+@Serializable
+data class HomeInput(
+    val name: String,
+    val lat: Double,
+    val lon: Double,
+    val address: String? = null,
 )
 
 @Serializable
@@ -92,3 +101,44 @@ data class AuthConfig(
     val devLogin: Boolean,
     val issuer: String,
 )
+
+/** Antwort von POST /auth/logout. */
+@Serializable
+data class LogoutResultDto(
+    val ok: Boolean = true,
+    val endSessionUrl: String? = null,
+)
+
+/** Deckungsgleich mit ImportResultDto in packages/shared/src/types.ts. */
+@Serializable
+data class ImportResultDto(
+    val imported: Int,
+    val skipped: Int,
+    val messages: List<String> = emptyList(),
+)
+
+/** Deckungsgleich mit AdminUserDto in packages/shared/src/types.ts. */
+@Serializable
+data class AdminUserDto(
+    val id: String,
+    val email: String? = null,
+    val displayName: String,
+    val role: String,
+    val canRenderVideo: Boolean,
+    val createdAt: String,
+    val lastLoginAt: String? = null,
+    val ownedTrips: Int = 0,
+)
+
+@Serializable
+data class AdminRolleInput(
+    val userId: String,
+    val role: String,
+    val canRenderVideo: Boolean,
+)
+
+@Serializable
+data class EinrichtungStatusDto(val offen: Boolean)
+
+@Serializable
+data class EinrichtungInput(val token: String)

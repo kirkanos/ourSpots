@@ -6,6 +6,7 @@ import com.kirkanos.ourspots.network.dto.TripDto
 import com.kirkanos.ourspots.network.dto.TripInput
 import com.kirkanos.ourspots.network.dto.TripMemberInput
 import com.kirkanos.ourspots.network.dto.VehicleDto
+import com.kirkanos.ourspots.network.dto.VehicleInput
 import com.kirkanos.ourspots.network.dto.WaypointBulkInput
 import com.kirkanos.ourspots.network.dto.WaypointDto
 import retrofit2.http.Body
@@ -50,4 +51,11 @@ interface TripsApi {
 interface VehiclesApi {
     @GET("vehicles")
     suspend fun list(): List<VehicleDto>
+
+    /** Anlegen und Bearbeiten laufen beide ueber PUT mit vom Client erzeugter ID. */
+    @PUT("vehicles/{id}")
+    suspend fun upsert(@Path("id") id: String, @Body input: VehicleInput): VehicleDto
+
+    @DELETE("vehicles/{id}")
+    suspend fun remove(@Path("id") id: String)
 }
