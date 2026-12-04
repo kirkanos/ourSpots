@@ -73,6 +73,10 @@ steps:
     # kaputte Fassung in der Registry.
     depends_on: [check]
     image: woodpeckerci/plugin-kaniko
+    # Direkt zur Registry auf unicron (LAN) statt ueber HAProxy auf metroplex.
+    # Braucht in den Repo-Einstellungen "Trusted > Network".
+    extra_hosts:
+      - "registry.kirkanos.net:192.168.2.111"
     settings:
       registry: registry.kirkanos.net
       repo: images/ourspots-api
@@ -93,6 +97,10 @@ steps:
     # kaputte Fassung in der Registry.
     depends_on: [check]
     image: woodpeckerci/plugin-kaniko
+    # Direkt zur Registry auf unicron (LAN) statt ueber HAProxy auf metroplex.
+    # Braucht in den Repo-Einstellungen "Trusted > Network".
+    extra_hosts:
+      - "registry.kirkanos.net:192.168.2.111"
     settings:
       registry: registry.kirkanos.net
       repo: images/ourspots-web
@@ -116,6 +124,10 @@ steps:
     # kaputte Fassung in der Registry.
     depends_on: [check]
     image: woodpeckerci/plugin-kaniko
+    # Direkt zur Registry auf unicron (LAN) statt ueber HAProxy auf metroplex.
+    # Braucht in den Repo-Einstellungen "Trusted > Network".
+    extra_hosts:
+      - "registry.kirkanos.net:192.168.2.111"
     settings:
       registry: registry.kirkanos.net
       repo: images/ourspots-video
