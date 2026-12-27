@@ -48,7 +48,8 @@ steps:
       # Typprüfung über beide Anwendungen und das gemeinsame Paket, dazu der
       # Produktionsbuild des Frontends – der fängt ab, was erst beim Bündeln
       # auffällt. Läuft vor dem Image-Build, damit eine kaputte Fassung gar
-      # nicht erst in der Registry landet.
+      # nicht erst in der Registry landet. Dieselben Befehle laufen in
+      # pr-check.yml (Schritt "code") schon im Pull Request - dort mitaendern.
       # Ohne openssl rät Prisma die Engine-Variante und warnt bei jedem Lauf.
       # Im API-Image ist das Paket aus demselben Grund installiert.
       - apt-get update -qq && apt-get install -y -qq --no-install-recommends openssl

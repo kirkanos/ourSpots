@@ -6,6 +6,10 @@
 #   3. jeder Image-Tag aus der compose-Datei und dem Dockerfile muss in seiner
 #      Registry existieren - ein Renovate-PR mit falschem Tag faellt hier durch,
 #      nicht erst beim Deploy
+#   4. dieselbe Code-Pruefung wie der Schritt "check" in pipeline.yaml
+#      (Prisma-Client, Typpruefung, Frontend-Build). Ohne sie waren PRs gruen,
+#      die den Code kaputt machen - Prisma 8 fiel erst nach dem Merge auf main
+#      auf. Aenderungen am Schritt dort hier nachziehen.
 labels:
   backend: docker
 
@@ -48,3 +52,15 @@ steps:
     commands:
       - for img in $(cat .images.txt); do case "$img" in registry.kirkanos.net/*) echo "skip (private) $img";; *) echo "check $img"; skopeo inspect --raw "docker://$img" > /dev/null || exit 1;; esac; done
       - echo "alle Image-Tags vorhanden"
+
+  - name: code
+    image: node:26-bookworm-slim
+    commands:
+      - apt-get update -qq && apt-get install -y -qq --no-install-recommends openssl
+      - npm ci --no-audit --no-fund
+      - npx prisma generate --config apps/api/prisma.config.ts
+      - npm run build --workspace @ourspots/shared
+      - npm run typecheck
+      - npm run build --workspace @ourspots/web
+      - npm run pruefe --workspace @ourspots/web
+      - node --check docker/video/server.mjs
