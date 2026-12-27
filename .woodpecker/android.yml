@@ -1,9 +1,11 @@
 # Android-App: Unit-Tests, Lint und ein Debug-Build, sobald sich etwas unter
 # apps/android/ aendert - bei Push auf jeden Branch und bei Pull Requests.
-# Ein Push baut zusaetzlich eine signierte Release-APK: Der Schluessel liegt
+# Ein Push auf main baut zusaetzlich eine signierte Release-APK und legt sie
+# auf dem Webserver unter /download/ourspots.apk ab. Der Schluessel liegt
 # sops-verschluesselt in apps/android/signing/ und wird mit demselben
-# age-Schluessel entschluesselt wie .env.enc. Auf main landet die APK auf dem
-# Webserver unter /download/ourspots.apk.
+# age-Schluessel entschluesselt wie .env.enc. Auf anderen Branches entfaellt
+# der Release-Build: Renovate pusht oft mehrere Branches gleichzeitig, und
+# deren Release-Builds haben sich schon gegenseitig den Gradle-Cache gesperrt.
 #
 # Das SDK-Image bringt Plattform 36 mit; die App baut gegen 37.2 (Paket
 # "platforms;android-37.2" - ab 37 traegt der Name eine Nebenversion), die pro
@@ -61,6 +63,7 @@ steps:
       - sops --decrypt --input-type dotenv --output-type dotenv --output .env .env.enc
     when:
       - event: push
+        branch: main
 
   - name: release build
     image: ghcr.io/cirruslabs/android-sdk:36
@@ -79,6 +82,7 @@ steps:
       - printf '{"versionCode":%s,"versionName":"0.1.%s","sha256":"%s"}\n' "$CI_PIPELINE_NUMBER" "$CI_PIPELINE_NUMBER" "$(sha256sum app/build/outputs/apk/release/app-release.apk | cut -d' ' -f1)" > app/build/outputs/apk/release/ourspots.json
     when:
       - event: push
+        branch: main
 
   # Derselbe SSH-Schluessel und Host wie beim Deploy in pipeline.yaml. Hochladen
   # unter einem vorlaeufigen Namen und erst dann umbenennen, damit ein Download
