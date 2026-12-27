@@ -9,7 +9,7 @@
       "enabled": false
     },
     {
-      "description": "Prisma 8 ist ein neues ORM: kein generierter Client mehr, stattdessen 'prisma contract emit' und eine andere Laufzeit. Die API benutzt den Prisma-7-Client (@prisma/client, @prisma/adapter-mariadb) in rund 50 Dateien, und Renovate hat nur die CLI angehoben - der Build scheiterte an 'prisma generate'. Hauptversionen deshalb nur gemeinsam und von Hand, als geplante Migration.",
+      "description": "Prisma 8 ist ein neues ORM: kein generierter Client mehr, stattdessen 'prisma contract emit' und eine andere Laufzeit. Die API benutzt den Prisma-7-Client (@prisma/client, @prisma/adapter-mariadb) in rund 50 Dateien, und Renovate hat nur die CLI angehoben - der Build scheiterte an 'prisma generate'. Hauptversionen deshalb nur gemeinsam und von Hand, als geplante Migration. Stand Dezember 2026 unterstuetzt Prisma 8 MariaDB nur als Early Access (@prisma/orm-mariadb 8.0.1-ea.0, nur PostgreSQL ist fertig); angehen, sobald 'npm view @prisma/orm-mariadb dist-tags' bei latest eine Version ohne -ea zeigt und Prisma eine Upgrade-Anleitung fuer MariaDB hat.",
       "matchPackageNames": ["prisma", "@prisma/client", "@prisma/adapter-mariadb"],
       "matchUpdateTypes": ["major"],
       "enabled": false
